@@ -3,7 +3,6 @@
   import { Channel, invoke } from "@tauri-apps/api/core";
   import { DownloadQueue, pending, type Job } from "./queue";
   import {
-    CircuitBoard,
     Folder,
     FolderOpen,
     FileText,
@@ -151,7 +150,7 @@
 </script>
 
 <header>
-  <div class="brand"><CircuitBoard size={28} /> Schematics</div>
+  <div class="brand"><img src="/schematics.svg" width="28" height="28" alt="" /> Schematics</div>
   <label>
     <Search size={18} /><input
       type="search"

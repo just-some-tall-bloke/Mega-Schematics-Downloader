@@ -43,7 +43,6 @@ header {
   font-weight: 650;
   width: 175px;
 }
-.brand svg,
 .active,
 .spin {
   color: var(--teal);

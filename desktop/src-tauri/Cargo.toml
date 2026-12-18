@@ -1,0 +1,17 @@
+[package]
+name="schematics"
+version="2.0.0"
+edition="2021"
+
+[build-dependencies]
+tauri-build= { version = "2", features = [] }
+
+[dependencies]
+tauri= { version = "2", features = [] }
+cloud= {path="cloud"}
+rfd="0.15"
+open="5"
+serde= {version="1",features= ["derive"] }
+
+[profile.dev]
+debug=0

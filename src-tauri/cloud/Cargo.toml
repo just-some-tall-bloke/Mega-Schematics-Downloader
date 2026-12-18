@@ -8,7 +8,7 @@ mega={path="../vendor/mega"}
 reqwest="0.12"
 tokio={version="1",features=["full"]}
 tempfile="3"
-tokio-util={version="0.7",features=["compat"]}
+tokio-util={version="0.7",features=["compat","rt","io"]}
 anyhow="1"
 serde={version="1",features=["derive"]}
 

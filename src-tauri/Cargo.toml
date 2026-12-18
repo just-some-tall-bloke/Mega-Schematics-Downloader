@@ -11,6 +11,7 @@ tauri= { version = "2", features = [] }
 cloud= {path="cloud"}
 rfd="0.15"
 open="5"
+tempfile="3"
 serde= {version="1",features= ["derive"] }
 
 [profile.dev]

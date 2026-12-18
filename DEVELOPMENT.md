@@ -17,14 +17,18 @@ Tauri starts Vite on port 1420. Avoid starting a second Vite server. If `beforeD
 
 ```powershell
 npm run build
+node --test tests/queue.test.mjs
+cargo test --manifest-path src-tauri/Cargo.toml
 cargo test --manifest-path src-tauri/cloud/Cargo.toml
 cargo test --manifest-path src-tauri/cloud/Cargo.toml -- --ignored --nocapture
 npm run tauri build -- --no-bundle
 ```
 
-The ignored test contacts MEGA, downloads a 1–2 MB PDF into a temporary directory, and checks saved-file detection and overwrite protection. The last command builds `src-tauri/target/release/schematics.exe`. No installer or signing credentials are required.
+Use Node.js 24 or newer for the queue tests. The desktop Rust test checks folder preference storage and fallback. The ignored cloud test contacts MEGA, cancels a 1–2 MB PDF after the first chunk, checks cleanup, then downloads it again and verifies overwrite protection. The last command builds `src-tauri/target/release/schematics.exe`.
 
-For a manual check, navigate two levels deep, search for a board number, clear the query, and use Back. Download a file, reveal it, then change destinations and check that the download status updates.
+For a manual check, choose a destination and restart to verify the folder persists. Queue several files, cancel one active and one waiting download, then retry both. Verify that Show reveals the completed files and Clear finished leaves them on disk.
+
+`src/queue.ts` schedules transfers and handles retries. Each attempt uses a unique request ID and a Tauri channel for byte counts. Rust stores the chosen path in `download-folder.txt` under the app configuration directory.
 
 ## MEGA compatibility
 

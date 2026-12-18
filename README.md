@@ -19,8 +19,12 @@ To build a standalone executable, run `npm run tauri build -- --no-bundle`. The 
 
 - The app loads the collection on startup. Use **Refresh** to fetch changes.
 - Browse folders or search all filenames by model or board number. Clear the search to return to the current folder.
-- **Download** saves a file under your Downloads directory and preserves the collection's folder structure. **Change folder** selects another destination for this session.
-- **Show** reveals a local file with the expected name and size. Downloads run one at a time and never overwrite existing files.
+- Select **Download** on several files to queue them in order. You can continue browsing while one file downloads at a time.
+- Open **Downloads** to see progress, cancel a transfer or remove a waiting file. The app retries network and integrity failures up to twice. **Retry** starts a failed or cancelled file again from the beginning. **Clear finished** removes finished rows without deleting files.
+- **Change folder** remembers your selection across launches. If the saved folder is unavailable at startup, the app uses your system Downloads folder and displays a warning. Finish or cancel pending downloads before changing folders or refreshing.
+- **Show** reveals a local file with the expected name and size. Downloads preserve the collection's folder structure and never overwrite existing files.
+
+The queue lasts for the current session. Finish or cancel downloads before closing the app.
 
 Use **Submit files** to open the MEGA upload page. [Report a bug or misplaced file](https://github.com/KiKiHUN1/Mega-Schematics-Downloader/issues/new/choose) with the relevant folder path.
 

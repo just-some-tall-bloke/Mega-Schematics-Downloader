@@ -1,6 +1,19 @@
 use anyhow::{ensure, Context, Result};
 use std::path::{Path, PathBuf};
 use tokio_util::compat::TokioAsyncWriteCompatExt;
+pub use tokio_util::sync::CancellationToken;
+
+pub fn retryable(error: &anyhow::Error) -> bool {
+    matches!(
+        error.downcast_ref::<mega::Error>(),
+        Some(
+            mega::Error::ReqwestError { .. }
+                | mega::Error::MaxRetriesReached
+                | mega::Error::CondensedMacMismatch
+                | mega::Error::IoError { .. }
+        )
+    )
+}
 
 pub struct Library(mega::Client, mega::Nodes);
 
@@ -80,7 +93,13 @@ impl Library {
             })
             .collect()
     }
-    pub async fn save(&self, id: &str, base: &Path) -> Result<PathBuf> {
+    pub async fn save(
+        &self,
+        id: &str,
+        base: &Path,
+        cancel: &CancellationToken,
+        progress: impl Fn(u64),
+    ) -> Result<PathBuf> {
         let node = self
             .1
             .get_node_by_handle(id)
@@ -105,16 +124,32 @@ impl Library {
         );
         let temp = tempfile::NamedTempFile::new_in(dir)?;
         let mut writer = tokio::fs::File::from_std(temp.reopen()?);
-        self.0
-            .download_node(node, (&mut writer).compat_write())
-            .await?;
+        {
+            let mut written = 0;
+            let mut last = std::time::Instant::now();
+            let tracked = tokio_util::io::InspectWriter::new(&mut writer, |chunk| {
+                let first = written == 0;
+                written += chunk.len() as u64;
+                if first || last.elapsed().as_millis() >= 120 {
+                    progress(written);
+                    last = std::time::Instant::now();
+                }
+            });
+            tokio::select! {
+                biased;
+                _ = cancel.cancelled() => anyhow::bail!("Cancelled"),
+                result = self.0.download_node(node, tracked.compat_write()) => result?,
+            }
+        }
         writer.sync_all().await?;
         drop(writer);
         ensure!(
             temp.as_file().metadata()?.len() == node.size(),
             "Incomplete download"
         );
+        ensure!(!cancel.is_cancelled(), "Cancelled");
         temp.persist_noclobber(&path)?;
+        progress(node.size());
         Ok(base.join(relative))
     }
     pub fn saved(&self, id: &str, base: &Path) -> Result<PathBuf> {
@@ -166,9 +201,25 @@ async fn live() -> Result<()> {
     let id = node.handle().to_owned();
     println!("Testing a {} byte PDF", node.size());
     let tmp = tempfile::tempdir()?;
-    let path = lib.save(&id, tmp.path()).await?;
+    let cancelled = CancellationToken::new();
+    assert_eq!(
+        lib.save(&id, tmp.path(), &cancelled, |written| {
+            assert!(written > 0 && written < node.size());
+            cancelled.cancel()
+        })
+        .await
+        .unwrap_err()
+        .to_string(),
+        "Cancelled"
+    );
+    let folder = tmp.path().join(lib.relative(node)?);
+    assert_eq!(folder.parent().unwrap().read_dir()?.count(), 0);
+    let token = CancellationToken::new();
+    let bytes = std::cell::Cell::new(0);
+    let path = lib.save(&id, tmp.path(), &token, |n| bytes.set(n)).await?;
+    assert_eq!(bytes.get(), node.size());
     assert_eq!(lib.saved(&id, tmp.path())?, path);
-    assert!(lib.save(&id, tmp.path()).await.is_err());
+    assert!(lib.save(&id, tmp.path(), &token, |_| {}).await.is_err());
     assert!(lib
         .entries(tmp.path())
         .iter()

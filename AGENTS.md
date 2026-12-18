@@ -23,7 +23,7 @@ Use two spaces for TypeScript, Svelte, and CSS. Format with Prettier and `pretti
 
 ## Testing
 
-Run `cargo test --manifest-path src-tauri/cloud/Cargo.toml` for offline tests. Add descriptive Rust tests beside the code they exercise. Run the [live MEGA test](DEVELOPMENT.md#verify-and-build) for transfer changes.
+Run `node --test tests/queue.test.mjs` for queue logic. Run `cargo test --manifest-path src-tauri/cloud/Cargo.toml` for offline cloud tests and `cargo test --manifest-path src-tauri/Cargo.toml` for desktop tests. Add descriptive Rust tests beside the code they exercise. Run the [live MEGA test](DEVELOPMENT.md#verify-and-build) for transfer changes.
 
 Manually verify nested navigation, search with and without results, clearing the search, changing destinations, and revealing downloaded files.
 

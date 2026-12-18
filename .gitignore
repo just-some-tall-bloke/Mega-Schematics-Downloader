@@ -1,7 +1,9 @@
-
-schema/.vs
-schema/schema/bin
-.vs
-/schema/schema/obj
-
-/schema/schema/Properties/PublishProfiles/FolderProfile.pubxml.user
+node_modules/
+dist/
+target/
+gen/
+*.log
+.vs/
+legacy/schema/schema/bin/
+legacy/schema/schema/obj/
+legacy/schema/schema/Properties/PublishProfiles/FolderProfile.pubxml.user

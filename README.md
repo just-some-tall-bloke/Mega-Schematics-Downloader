@@ -1,29 +1,31 @@
-# Mega-Schematics-Downloader
-This is a simple Mega.nz downloader using [megaapiclient](https://github.com/gpailler/MegaApiClient) plugin for my collected schematics and boarviews for laptops, gpu's, motherboards.
+# MEGA Schematics Downloader
 
-This app will check if i updated the mega link or the app itself (Migrated to github but older version will still check on my server). <br>
-Feel free to check the source code.
+Browse and download laptop, GPU, and motherboard schematics and boardviews from a public MEGA collection. The default Windows app uses Tauri 2, Svelte, TypeScript, and Rust.
 
-Anyways, check out the [release](https://github.com/KiKiHUN1/Mega-Schematics-Downloader/releases) page if you want to use it.
+## Run on Windows
 
+Install Node.js with npm, stable Rust with the MSVC toolchain, Visual Studio C++ Build Tools with the Windows SDK, and Microsoft Edge WebView2.
 
-btw.: you can edit the mega link and use this code to download files inside folder trees.
-<hr>
-<p align="center">
-The app window:
-<br>
- <img src="https://github.com/KiKiHUN1/Mega-Schematics-Downloader/assets/71247943/e5c154af-fb14-4643-82b6-e59b6fd00424)" />
-</p>
-<hr>
-<br>
-<br>
-If you like my work, please hit that star icon, thx :) 
-<br>
-<a href="https://star-history.com/#KiKiHUN1/Mega-Schematics-Downloader&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=KiKiHUN1/Mega-Schematics-Downloader&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=KiKiHUN1/Mega-Schematics-Downloader&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=KiKiHUN1/Mega-Schematics-Downloader&type=Date" />
- </picture>
-</a>
+From the repository root, run
 
+```powershell
+npm ci
+npm run tauri dev
+```
+
+To build a standalone executable, run `npm run tauri build -- --no-bundle`. The output is `src-tauri/target/release/schematics.exe`. Check [Releases](https://github.com/KiKiHUN1/Mega-Schematics-Downloader/releases) for published builds.
+
+## Find and download files
+
+- The app loads the collection on startup. Use **Refresh** to fetch changes.
+- Browse folders or search all filenames by model or board number. Clear the search to return to the current folder.
+- **Download** saves a file under your Downloads directory and preserves the collection's folder structure. **Change folder** selects another destination for this session.
+- **Show** reveals a local file with the expected name and size. Downloads run one at a time and never overwrite existing files.
+
+Use **Submit files** to open the MEGA upload page. [Report a bug or misplaced file](https://github.com/KiKiHUN1/Mega-Schematics-Downloader/issues/new/choose) with the relevant folder path.
+
+## Development
+
+See the [development guide](DEVELOPMENT.md) for builds, tests, and MEGA compatibility details, and [repository guidelines](AGENTS.md) for contribution conventions.
+
+The [original C# and WPF application](legacy/README.md) remains available for reference.

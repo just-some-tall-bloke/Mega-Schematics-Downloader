@@ -1,6 +1,6 @@
 ---
 name: File in wrong folder
-about: Use this if you think a file is in a wrong folder
+about: Report a misplaced file in the shared MEGA collection
 title: File in wrong folder
 labels: wrongfolder
 assignees: ''
@@ -10,10 +10,10 @@ assignees: ''
 **File name**
 -
 
-**Current folder tree**
+**Current path in the MEGA library**
 -
 
-**Correct folder tree**
+**Suggested path in the MEGA library**
 -
 
 **Additional context**

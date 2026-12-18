@@ -1,17 +1,17 @@
-# Schematics desktop
+# Desktop development
 
-The Tauri 2 rewrite lives here. The original Windows application remains in `../schema/`.
+Run all commands from the repository root. See the [legacy guide](legacy/README.md) for the original WPF solution.
 
 ## Run on Windows
 
-Install Node.js with npm, stable Rust (MSVC), Visual Studio C++ Build Tools with the Windows SDK, and WebView2. From this directory run
+Install the [Windows prerequisites](README.md#run-on-windows), then run
 
 ```powershell
 npm ci
 npm run tauri dev
 ```
 
-The app loads the public MEGA collection at startup. Search matches filenames throughout the collection. Clear the query to return to the current folder. Downloads preserve the shared folder tree under your Downloads directory. **Change folder** selects another base for this session. **Show** reveals a local file with the expected name and size.
+Tauri starts Vite on port 1420. Avoid starting a second Vite server. If `beforeDevCommand` exits, check the first error above that message. Run `npm run dev` to isolate frontend startup, then stop it before restarting Tauri.
 
 ## Verify and build
 

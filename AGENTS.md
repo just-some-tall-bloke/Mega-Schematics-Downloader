@@ -2,35 +2,31 @@
 
 ## Project Structure
 
-`schema/schema.sln` contains one WPF application in `schema/schema/`. Start with `App.xaml` for application startup and `MainWindow.xaml` for the window layout. Its code-behind, `MainWindow.xaml.cs`, handles version checks, MEGA access, navigation, and downloads. Look in `InodeDataClass.cs` for node storage and search logic.
+The default app runs from the repository root. Start in `src/App.svelte` for browsing, search, and downloads. `src/main.ts` mounts the app and `src/style.css` defines the theme.
 
-PNG resources and ICO files sit alongside `schema.csproj`. Publish profiles live in `Properties/PublishProfiles/`. The startup version check reads `ver.txt` from GitHub. Keep release version changes separate from routine fixes.
+Rust commands in `src-tauri/src/main.rs` connect the UI to the filesystem and MEGA. The `src-tauri/cloud/` crate handles listings, safe paths, and file verification. See [DEVELOPMENT.md](DEVELOPMENT.md) before updating the patched MEGA client in `src-tauri/vendor/mega/`.
 
-## Build and Run
+Keep the original WPF solution in [legacy/schema/](legacy/README.md). Preserve `schema/schema/ver.txt` for existing C# clients.
 
-Use Windows with the .NET 10 SDK. Run these commands from the repository root.
+## Build and Development
 
-- `dotnet restore schema/schema.sln` downloads MegaApiClient and Newtonsoft.Json.
-- `dotnet build schema/schema.sln -c Release` compiles the solution in Release mode.
-- `dotnet run --project schema/schema/schema.csproj` builds and launches the app in Debug mode.
+Run commands from the root after installing the [Windows prerequisites](README.md#run-on-windows).
 
-Startup checks GitHub for updates and signs in to MEGA anonymously. A failed MEGA login closes the app.
+- `npm ci` installs locked frontend dependencies.
+- `npm run tauri dev` starts Vite on port 1420 and launches the desktop client.
+- `npm run build` checks Svelte and builds the frontend.
+- `npm run tauri build -- --no-bundle` builds the Windows executable.
 
 ## Coding Style
 
-Use four spaces for C# indentation, place braces on separate lines, and retain the block-scoped `schema` namespace. Use PascalCase for types and methods and camelCase for locals. Keep nullable reference annotations enabled. Follow existing XAML control names such as `BTN_refresh` and `LB_status`. Update matching code-behind references when renaming controls.
+Use two spaces for TypeScript, Svelte, and CSS. Format with Prettier and `prettier-plugin-svelte`. Use PascalCase for components and camelCase for functions. Format Rust with `cargo fmt` in each crate. Use snake_case for functions and PascalCase for types. Keep path validation and file writes in Rust.
 
 ## Testing
 
-There is no automated test project or coverage threshold. Run the app and check the affected workflow manually.
+Run `cargo test --manifest-path src-tauri/cloud/Cargo.toml` for offline tests. Add descriptive Rust tests beside the code they exercise. Run the [live MEGA test](DEVELOPMENT.md#verify-and-build) for transfer changes.
 
-1. Click Refresh and confirm the folder list loads.
-2. Open a nested folder, then verify Back and Home navigation.
-3. Search for a known file, try a query with no matches, and clear the search. Verify the list returns.
-4. Download a small file using both the default and a custom destination. Confirm each file appears in the expected folder.
+Manually verify nested navigation, search with and without results, clearing the search, changing destinations, and revealing downloaded files.
 
 ## Commits and Pull Requests
 
-Recent commits use short, plain-language summaries with mixed capitalization. Prefer a focused imperative subject such as `Fix search after folder navigation`. Keep build output and local publish settings out of commits.
-
-Describe the change, link any related issue, and list the manual checks performed. Include a screenshot for visible UI changes.
+Use a short, descriptive subject such as `Fix search after folder navigation`. Describe the change, link related issues, list checks performed, and include screenshots for visible changes. Exclude generated builds and local settings.

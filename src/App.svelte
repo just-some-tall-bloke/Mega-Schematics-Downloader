@@ -194,7 +194,7 @@
       <FolderInput />Change folder
     </button>
     <hr />
-    {#each [["github", "GitHub"], ["issues", "Report issue"], ["updates", "Releases"]] as link}
+    {#each [["github", "GitHub"], ["issues", "Report file"], ["updates", "Releases"]] as link}
       <button class="link" on:click={() => action("link", { page: link[0] })}>
         {link[1]}<ExternalLink size={14} />
       </button>

@@ -165,9 +165,9 @@ fn reveal(state: AppState<'_>, id: Option<String>) -> Result<(), String> {
 fn link(page: String) -> Result<(), String> {
     let url = match page.as_str() {
         "upload" => "https://mega.nz/filerequest/lLMk9FqdQ_E",
-        "github" => "https://github.com/KiKiHUN1/Mega-Schematics-Downloader",
+        "github" => "https://github.com/just-some-tall-bloke/Mega-Schematics-Downloader",
         "issues" => "https://github.com/KiKiHUN1/Mega-Schematics-Downloader/issues/new/choose",
-        "updates" => "https://github.com/KiKiHUN1/Mega-Schematics-Downloader/releases",
+        "updates" => "https://github.com/just-some-tall-bloke/Mega-Schematics-Downloader/releases",
         _ => return Err("Unknown page".into()),
     };
     open::that(url).map_err(|e| e.to_string())

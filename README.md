@@ -13,7 +13,7 @@ npm ci
 npm run tauri dev
 ```
 
-To build a standalone executable, run `npm run tauri build -- --no-bundle`. The output is `src-tauri/target/release/schematics.exe`. Check [Releases](https://github.com/KiKiHUN1/Mega-Schematics-Downloader/releases) for published builds.
+To build a standalone executable, run `npm run tauri build -- --no-bundle`. The output is `src-tauri/target/release/schematics.exe`. Check [Releases](https://github.com/just-some-tall-bloke/Mega-Schematics-Downloader/releases) for published builds.
 
 ## Find and download files
 
@@ -26,7 +26,7 @@ To build a standalone executable, run `npm run tauri build -- --no-bundle`. The 
 
 The queue lasts for the current session. Finish or cancel downloads before closing the app.
 
-Use **Submit files** to open the MEGA upload page. [Report a bug or misplaced file](https://github.com/KiKiHUN1/Mega-Schematics-Downloader/issues/new/choose) with the relevant folder path.
+Use **Submit files** to open the MEGA upload page. [Report a misplaced file to the original collection maintainer](https://github.com/KiKiHUN1/Mega-Schematics-Downloader/issues/new/choose) with the relevant folder path.
 
 ## Development
 
